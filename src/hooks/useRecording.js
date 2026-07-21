@@ -369,12 +369,12 @@ export const useRecording = (modelStatus) => {
             return;
           }
 
-          // 检查是否需要转换为繁体中文
+          // 預設輸出簡體；僅當使用者主動選簡體介面時，確保轉為簡體
           const targetLang = await window.electronAPI.getSetting('language', 'zh-TW');
           const shouldConvert = await window.electronAPI.getSetting('convert_transcription', true);
 
-          if (shouldConvert && targetLang === 'zh-TW') {
-            raw_text = convertText(raw_text, 'zh-TW');
+          if (shouldConvert && targetLang === 'zh-CN') {
+            raw_text = convertText(raw_text, 'zh-CN');
           }
 
           // 套用字典替換（校正專有名詞）
@@ -425,8 +425,8 @@ export const useRecording = (modelStatus) => {
                     let processed_text = result.text;
 
                     // AI 輸出也需要繁簡轉換
-                    if (shouldConvert && targetLang === 'zh-TW') {
-                      processed_text = convertText(processed_text, 'zh-TW');
+                    if (shouldConvert && targetLang === 'zh-CN') {
+                      processed_text = convertText(processed_text, 'zh-CN');
                     }
 
                     finalData.processed_text = processed_text;

@@ -1138,7 +1138,7 @@ class SherpaServer:
 
             # 返回累積的 buffer + 當前 partial
             current_text = (session["text_buffer"] + partial_text).strip()
-            traditional_text = to_traditional(current_text)
+            traditional_text = current_text
 
             # 儲存給下次 VAD 跳過時使用
             session["last_partial_text"] = traditional_text
@@ -1227,8 +1227,8 @@ class SherpaServer:
             return {
                 "success": True,
                 "session_id": session_id,
-                "final_text": apply_emoji(to_traditional(strip_short_trailing_period(localize_english_punct(format_lists(apply_punct_rules(clean_transcript(text_with_punc))))))),
-                "raw_text": to_traditional(raw_text),
+                "final_text": apply_emoji(strip_short_trailing_period(localize_english_punct(format_lists(apply_punct_rules(clean_transcript(text_with_punc)))))),
+                "raw_text": raw_text,
                 "duration": round(duration, 2),
                 "process_time": round(elapsed, 2),
             }
@@ -1352,7 +1352,7 @@ class SherpaServer:
                         return ""
                     line = apply_punct_rules(self._add_punctuation(clean_transcript(raw)))
                     line = localize_english_punct(line)
-                    line = apply_emoji(to_traditional(strip_short_trailing_period(line)))
+                    line = apply_emoji(strip_short_trailing_period(line))
                     return line.replace("\n", " ").strip()
 
                 # 把一段解碼結果用「逐字時間戳」切成短字幕：超過字數/秒數、或遇到
@@ -1503,8 +1503,8 @@ class SherpaServer:
 
             return {
                 "success": True,
-                "text": apply_emoji(to_traditional(strip_short_trailing_period(text_with_punc))),
-                "raw_text": to_traditional(text),  # 保留原始無標點文本
+                "text": apply_emoji(strip_short_trailing_period(text_with_punc)),
+                "raw_text": text,  # 保留原始無標點文本
                 "confidence": 0.95,  # sherpa-onnx 不提供置信度，給個默認值
                 "duration": duration,
                 "language": "zh-TW",
