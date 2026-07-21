@@ -19,6 +19,11 @@ permissions:
 jobs:
   build-win:
     runs-on: windows-latest
+    env:
+      # Windows runner 預設 stdio 用 cp1252，Python 腳本印中文會 UnicodeEncodeError。
+      # 強制 UTF-8 模式，讓 download_all_models.py / build:backend 的中文輸出正常。
+      PYTHONUTF8: "1"
+      PYTHONIOENCODING: "utf-8"
     steps:
       - uses: actions/checkout@v4
 
