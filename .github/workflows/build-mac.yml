@@ -6,6 +6,8 @@ name: Build macOS (Apple Silicon)
 on:
   workflow_dispatch:
   push:
+    branches:
+      - "feat/simplified-output"
     tags:
       - "v*"
 
